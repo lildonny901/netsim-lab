@@ -1,0 +1,16 @@
+title = "allowlist for documentation-style sample credentials"
+[extend]
+useDefault = true
+[allowlist]
+description = "Detector test fixtures and well-known documentation sample keys (AWS docs example key, jwt.io sample token, sample private-key header patterns)"
+paths = [
+  '''app/js/masker-core\.js''',
+  '''app/js/ui-smart\.js''',
+  '''app/js/trikey\.js''',
+  '''app/rules/signatures\.json''',
+  '''app/vendor/trikey/.*''',
+  '''tools/make_rules\.py''',
+  '''tests/test_trikey_desktop\.py''',
+  '''trikey_masker\.py''',
+  '''trikey_desktop\.py''',
+]
