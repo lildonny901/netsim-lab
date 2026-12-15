@@ -14,3 +14,11 @@ Install*.ps1 !filter !diff
 integrate-kde.sh !filter !diff
 run-linux.sh !filter !diff
 run-windows.bat !filter !diff
+desktop/VERSION !filter !diff
+desktop/UPDATE.txt !filter !diff
+desktop/README.txt !filter !diff
+desktop/Install-NetSim.bat !filter !diff
+desktop/Update-NetSim.* !filter !diff
+desktop/update-kali.sh !filter !diff
+desktop/lib/** !filter !diff
+desktop/icons/** !filter !diff

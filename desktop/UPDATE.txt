@@ -1,0 +1,78 @@
+NetSim Lab — UPDATE PACKAGE (version 8.1.0)
+=============================================
+
+This zip is both an installer and an update package. If NetSim Lab is already
+installed, the updater upgrades it in place.
+
+What the updater does
+  1. Reads the installed version and this package's version and prints both.
+     It won't install an older version unless you add --force (Kali) / -Force (Windows).
+  2. Backs up the current program files (and a copy of your state.json) to
+       Kali:    ~/.local/share/netsim-lab/backups/
+       Windows: %LOCALAPPDATA%\NetSim Lab\backups\
+     The 5 newest backups are kept.
+  3. Replaces only the program files. Your saved networks, library, settings,
+     Net Tools inputs and progress are NOT touched:
+       Kali:    ~/.local/share/netsim-lab/data/
+       Windows: %APPDATA%\NetSim Lab\
+     The window engine (PySide6) is reused. It is only reinstalled when
+     requirements.txt changes.
+  4. Runs a self-check. If the new version doesn't start, the updater restores
+     the old program files automatically.
+  5. Prints "Updated NetSim Lab <old> → <new>".
+
+Kali / Linux (no sudo)
+  Close NetSim Lab first (File → Quit) so your latest changes are saved.
+    cd ~/Downloads && unzip -o NetSim-Desktop.zip && cd NetSim-Desktop && ./update-kali.sh
+  Undo the last update:   ./update-kali.sh --rollback
+  Reinstall same version: ./update-kali.sh --force
+
+Windows 10/11 (no administrator rights)
+  Close NetSim Lab, unzip, then double-click  Update-NetSim.bat
+  or in PowerShell:
+    powershell -ExecutionPolicy Bypass -File .\Update-NetSim.ps1
+  Undo the last update:   powershell -ExecutionPolicy Bypass -File .\Update-NetSim.ps1 -Rollback
+
+Files in the update package
+  update-kali.sh           Kali/Linux updater
+  Update-NetSim.bat        Windows updater (double-click)
+  Update-NetSim.ps1        Windows updater (PowerShell)
+  lib/                     shared helper code for the installers and updaters
+  VERSION                  the version this package installs (8.1.0)
+  UPDATE.txt               this file
+
+What's new in 8.1.0
+  - Mini desktops: floating desktop windows over the map, one per host, several
+    at once (a Windows PC and a Linux PC side by side). Drag, resize, minimize to
+    the dock, maximize (double-click the title bar), close. Open by double-clicking
+    a host, right-click → Open mini desktop, the 🪟 Mini desktops button, or
+    Tools → Mini desktops (Ctrl+Shift+M). Open windows come back next launch.
+  - Windows 11 / Windows Server mini desktops: taskbar with Command Prompt,
+    PowerShell, Edge, Settings → Network & internet. Linux (Ubuntu, Kali, Fedora,
+    Debian): terminal, browser and network settings.
+  - Commands change the simulated host for real: netsh interface ip set address /
+    set dns, ipconfig /release /renew (real DHCP DORA), New-NetIPAddress,
+    Remove-NetIPAddress, Remove-NetRoute, Set-NetIPInterface -Dhcp,
+    Set-DnsClientServerAddress, sudo ip addr add/del/flush, ip route add default,
+    ip link set up/down, nmcli con mod/up, netplan set/apply, dhclient.
+    Pings afterwards pass or fail for the real reason (wrong subnet, no gateway,
+    link down, duplicate IP).
+  - More real behavior: ip only accepts the machine's real NIC name (enp0s31f6
+    etc., "Cannot find device"), ip addr flush also drops the default route,
+    pinging your own address answers locally.
+
+Earlier in 8.0
+  - Desktop app with its own window (File / Tools / Simulation / View / Help menus,
+    native open/save dialogs, remembers its size). Works offline; no server needed.
+  - Net Tools workbench (Ctrl+Shift+T): packet path, route lookup, ACL tester,
+    ARP & MAC tables, VLANs & trunks, DHCP (DORA), DNS lookup, NAT/PAT table,
+    interface status, subnet/CIDR, VLSM, route summary, range→wildcard, IPv6/EUI-64,
+    MAC decoder, bandwidth & transfer, ports & protocols. Each tool has a
+    step-by-step "How it works" panel.
+  - Real table aging: switch MAC entries age out after 300 s (mac address-table
+    aging-time), ARP entries age per platform (Cisco 4 h, Windows ~45 s, Linux ~60 s,
+    macOS 20 min). Simulation → Advance clock, or the buttons in ARP & MAC tables.
+  - New IOS commands: show ip arp (Cisco dotted MACs, real ages),
+    show ip route <address>, show ip nat statistics,
+    show mac address-table aging-time, mac address-table aging-time <sec>.
+  - Switches log MAC moves when a MAC shows up on a different port.

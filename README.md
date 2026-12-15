@@ -1,8 +1,22 @@
 # NetSim Lab
 
-**A browser-based networking simulator with real-world behavior.** Devices start unconfigured, so IP addresses, masks, gateways, VLANs and routes have to be set correctly before traffic flows. Built with vanilla JavaScript and SVG: no build step, works offline.
+**A network simulator with real-world behavior, now as a desktop app.** Devices start unconfigured, so IP addresses, masks, gateways, VLANs and routes have to be set correctly before traffic flows. NetSim Lab runs in its own window on Windows 10/11, Kali, Debian and Ubuntu. It needs no server and no Internet, and nothing it does sends a real packet.
 
-![Design view](screenshots/01-design-lab1-built.png)
+![Mini desktops: a Windows PC and an Ubuntu PC side by side](screenshots/10-mini-desktops-windows-and-linux.png)
+
+## What's new in 8.1.0
+
+- **Desktop app.** NetSim Lab opens in its own native window with a File / Tools / Simulation / View menu, full screen, keyboard shortcuts, a Start-menu or app-menu launcher, and saved networks that survive updates.
+- **Net Tools workbench.** Packet path tracer, route lookup (longest prefix match), ACL tester, ARP and MAC aging, DHCP DORA walkthrough, VLSM planner and NAT table, all working on the network you built.
+- **Mini desktops.** Double-click any PC, laptop or server to open a small floating desktop for that machine: a Windows 11 desktop with Command Prompt and PowerShell, or an Ubuntu desktop with a terminal. Open several side by side, move, resize, minimize or maximize them.
+- **Real commands that change the machine.** Windows: `ipconfig /all`, `netsh interface ip set address`, `New-NetIPAddress`, `ping`, `tracert`. Linux: `ip a`, `ip addr add`, `ip route`, `nmcli`, `ping`, `traceroute`. Setting an IP, gateway or DNS from the command line really changes the simulated machine, so a ping succeeds or fails for the real reason: a wrong mask, a missing gateway, a downed link.
+- **One-step updater.** The same zip is also the update package: it backs up the program files, keeps your saved networks, self-checks the new version and rolls back automatically if it will not start.
+
+![Windows ipconfig in a mini desktop](screenshots/11-mini-windows-ipconfig-all.png)
+![Linux ip a in a mini desktop](screenshots/12-mini-linux-ip-a.png)
+![Setting an IP address from the command line](screenshots/13-mini-set-ip-command-line.png)
+![Ping succeeds after the change](screenshots/14-mini-ping-after-change.png)
+![Ping fails because the gateway is missing](screenshots/15-mini-ping-fails-no-gateway.png)
 
 ## Features
 
@@ -11,28 +25,27 @@
 - **Validation.** "Validate my network" finds duplicate IPs, subnet mismatches, VLAN and trunk mistakes, missing routes and more, and explains the fix.
 - **Packet simulation.** Animated packets with per-hop detail, ARP, ICMP, TCP/UDP, NAT, ACLs, DHCP, DNS and routing, plus iperf3-style throughput and link utilization.
 - **Guided labs and prebuilt example networks**, including data center, home and branch-office designs, and a company IT-mode view.
-- **Security scenarios.** A controlled attack-and-defend sandbox that never leaves the browser.
+- **Security scenarios.** A controlled attack-and-defend sandbox that never leaves the app.
 - **Local AI helper (optional).** Explains topologies and traces using an Ollama model running on your own machine; nothing leaves the network.
-- **Realistic visuals.** Per-model SVG front panels with live port LEDs and smooth cabling.
 
-![CLI](screenshots/03-cli-router.png)
-![Packet simulation](screenshots/04-simulation-packet-animation.png)
-![Data center](screenshots/v2-datacenter-10g.png)
+![Net Tools packet path](screenshots/02-desktop-net-tools-packet-path.png)
 
-## Run it
+## Install
 
-~~~bash
-python3 server.py        # static site plus the optional AI proxy, default 127.0.0.1:8110
-# or simply serve app/ with any static server:  python3 -m http.server -d app 8110
-node tests/engine.test.js
-~~~
+The desktop package is attached to the [latest release](https://github.com/lildonny901/netsim-lab/releases/latest) as `NetSim-Desktop.zip`.
 
-Optional AI helper environment: `NETSIM_OLLAMA_URL`, `NETSIM_AI_MODEL`, `NETSIM_AI_MODELS`.
+| Platform | Steps |
+|---|---|
+| Kali / Debian / Ubuntu | `unzip NetSim-Desktop.zip && cd NetSim-Desktop && ./install-kali.sh --run` (user-local, no sudo) |
+| Windows 10/11 | Unzip, then double-click `Install-NetSim.bat` (needs Python 3.9+, no administrator rights) |
+| Run without installing | `./run-linux.sh` or `run-windows.bat` |
+
+To update, unzip the newer package and run `./update-kali.sh` (Windows: `Update-NetSim.bat`). Add `--rollback` to go back to the previous version. See [desktop/UPDATE.txt](desktop/UPDATE.txt) and [desktop/README.txt](desktop/README.txt).
 
 ## Source code
 
 The source code in this repository is encrypted with [git-crypt](https://github.com/AGWA/git-crypt) so it cannot be copied or misused.
-The README, documentation, screenshots and user-facing install scripts stay readable.
+The README, documentation, screenshots and user-facing install and update scripts stay readable.
 Access to the source is available on request: open an issue or contact the repository owner [@lildonny901](https://github.com/lildonny901).
 Once you have a key file: `git clone <repo-url> && cd <repo> && git-crypt unlock /path/to/key`.
 
