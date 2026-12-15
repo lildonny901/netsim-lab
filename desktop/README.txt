@@ -1,4 +1,4 @@
-NetSim Lab 8.1.0 — desktop app
+NetSim Lab 8.1.1 — desktop app
 ================================
 
 NetSim Lab is a network simulator: drag real router, switch, firewall, AP and

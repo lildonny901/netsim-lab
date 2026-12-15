@@ -4,11 +4,12 @@
 
 ![Mini desktops: a Windows PC and an Ubuntu PC side by side](screenshots/10-mini-desktops-windows-and-linux.png)
 
-## What's new in 8.1.0
+## What's new in 8.1.1
 
 - **Desktop app.** NetSim Lab opens in its own native window with a File / Tools / Simulation / View menu, full screen, keyboard shortcuts, a Start-menu or app-menu launcher, and saved networks that survive updates.
 - **Net Tools workbench.** Packet path tracer, route lookup (longest prefix match), ACL tester, ARP and MAC aging, DHCP DORA walkthrough, VLSM planner and NAT table, all working on the network you built.
-- **Mini desktops.** Double-click any PC, laptop or server to open a small floating desktop for that machine: a Windows 11 desktop with Command Prompt and PowerShell, or an Ubuntu desktop with a terminal. Open several side by side, move, resize, minimize or maximize them.
+- **Mini desktops.** Double-click any PC, laptop or server to open a small floating desktop for that machine: a Windows 11 desktop with Command Prompt and PowerShell, or an Ubuntu desktop with a terminal. Open several side by side, move, resize, minimize, maximize or make one full screen.
+- **Full screen mini desktops.** Each mini desktop has a Full screen button on its title bar. It fills the whole screen, and Esc or the same button returns it to its previous size.
 - **Real commands that change the machine.** Windows: `ipconfig /all`, `netsh interface ip set address`, `New-NetIPAddress`, `ping`, `tracert`. Linux: `ip a`, `ip addr add`, `ip route`, `nmcli`, `ping`, `traceroute`. Setting an IP, gateway or DNS from the command line really changes the simulated machine, so a ping succeeds or fails for the real reason: a wrong mask, a missing gateway, a downed link.
 - **One-step updater.** The same zip is also the update package: it backs up the program files, keeps your saved networks, self-checks the new version and rolls back automatically if it will not start.
 
@@ -17,6 +18,8 @@
 ![Setting an IP address from the command line](screenshots/13-mini-set-ip-command-line.png)
 ![Ping succeeds after the change](screenshots/14-mini-ping-after-change.png)
 ![Ping fails because the gateway is missing](screenshots/15-mini-ping-fails-no-gateway.png)
+![Windows Command Prompt in a full screen mini desktop](screenshots/16-mini-fullscreen-windows-cmd.png)
+![Ubuntu terminal in a full screen mini desktop](screenshots/17-mini-fullscreen-linux-terminal.png)
 
 ## Features
 
@@ -32,7 +35,7 @@
 
 ## Install
 
-The desktop package is attached to the [latest release](https://github.com/lildonny901/netsim-lab/releases/latest) as `NetSim-Desktop.zip`.
+The desktop package is not attached here, because that zip contains readable source code. The source in this repository stays encrypted with git-crypt. The install and update scripts below are the ones that ship inside the package.
 
 | Platform | Steps |
 |---|---|

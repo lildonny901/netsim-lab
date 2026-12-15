@@ -1,4 +1,4 @@
-NetSim Lab — UPDATE PACKAGE (version 8.1.0)
+NetSim Lab — UPDATE PACKAGE (version 8.1.1)
 =============================================
 
 This zip is both an installer and an update package. If NetSim Lab is already
@@ -38,10 +38,19 @@ Files in the update package
   Update-NetSim.bat        Windows updater (double-click)
   Update-NetSim.ps1        Windows updater (PowerShell)
   lib/                     shared helper code for the installers and updaters
-  VERSION                  the version this package installs (8.1.0)
+  VERSION                  the version this package installs (8.1.1)
   UPDATE.txt               this file
 
-What's new in 8.1.0
+What's new in 8.1.1
+  - Full screen for mini desktops: each mini desktop title bar has a
+    "⛶ Full screen" button, next to (and separate from) the maximize button.
+    It fills the whole screen with that one mini desktop. Esc, or the same
+    button (then "⛶ Exit full screen"), returns it to its previous size and
+    position. Maximize, minimize, resize and tile work as before.
+  - The Windows Command Prompt now stays black (PowerShell blue) to the bottom
+    of its window, and long lines wrap instead of scrolling sideways.
+
+Earlier in 8.1.0
   - Mini desktops: floating desktop windows over the map, one per host, several
     at once (a Windows PC and a Linux PC side by side). Drag, resize, minimize to
     the dock, maximize (double-click the title bar), close. Open by double-clicking
