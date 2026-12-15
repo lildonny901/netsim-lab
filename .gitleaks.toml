@@ -4,6 +4,8 @@ useDefault = true
 [allowlist]
 description = "Detector test fixtures and well-known documentation sample keys (AWS docs example key, jwt.io sample token, sample private-key header patterns)"
 paths = [
+  '''desktop/web/js/trikey\.js''',
+  '''desktop/web/vendor/trikey/.*''',
   '''app/js/masker-core\.js''',
   '''app/js/ui-smart\.js''',
   '''app/js/trikey\.js''',
