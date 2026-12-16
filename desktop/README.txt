@@ -1,4 +1,4 @@
-NetSim Lab 8.1.1 — desktop app
+NetSim Lab 8.2.0 — desktop app
 ================================
 
 NetSim Lab is a network simulator: drag real router, switch, firewall, AP and
@@ -41,8 +41,14 @@ WINDOW MENUS
               desktops (Ctrl+Shift+M), Validate,
               Speed test, Device catalog
   Simulation  Design (Ctrl+1) / Simulation (Ctrl+2), advance the clock 5 minutes
-  View        Zoom, Fit to window (Ctrl+F), Full screen (F11), Reload (F5)
+  View        Zoom, Device icon size, Fit to window (Ctrl+F), Full screen (F11), Reload (F5)
   Help        Help & legend (F1), Keyboard shortcuts, About
+
+ICON SIZE
+  Device icons start at 70% of the old size. Change them with the "Icon size" bar at
+  the bottom-left of the map (S / M / L / XL, slider 40%-150%, ↺ = default), the same
+  control in the Devices palette, View -> Device icon size, or Ctrl+Shift+- / Ctrl+Shift+=.
+  The choice is remembered and is not stored inside your saved networks.
 
 MINI DESKTOPS (double-click a PC/laptop/server, or Ctrl+Shift+M)
   Each host gets its own floating desktop window over the map; open several at
@@ -66,6 +72,32 @@ NET TOOLS (Ctrl+Shift+T, or right-click a device → Net Tools)
   Reference:    Bandwidth & transfer, Ports & protocols
   Every tool has a "How it works" panel that walks through the idea one step at a time.
 
+COLLABORATE (👥 Collaborate, File → Collaborate, Ctrl+Shift+L)
+  Work on one network with a friend; everyone sees every change live.
+  Host (needs this desktop app):
+    1. Collaborate → Host. Type your name, pick who can join:
+         My network and Tailscale  = computers on your Wi-Fi/LAN or your tailnet
+         Only this computer        = a second window or browser on this PC
+    2. Start sharing. Give your friend the join code and one address:
+         Same Wi-Fi / LAN   http://<your LAN IP>:47110/
+         Tailscale          http://<your 100.x.y.z>:47110/
+  Friend:
+    - In NetSim Lab: Collaborate → Join, paste the address and the code.
+      Tick "Add my network to theirs" to bring their own network along.
+    - Without NetSim Lab: open the address in Chrome, Edge or Firefox, type a
+      name and the code.
+  Try it alone: host with "Only this computer", then open http://127.0.0.1:47110/
+  in a browser on the same PC and type the code. That is a second person.
+  Live updates: adds, moves, cables, deletes and settings reach everyone in about
+  0.25 s. The 👥 Live tab shows who is here, what each person is working on, the
+  activity feed, and networks people sent (Add next to ours / Open instead).
+  Send a network: Collaborate → Send a network. Offline, use Export to save a
+  .json and "Add a friend's network file" on the other side.
+  Safety: off until you start it; every request needs the join code; it stays on
+  your LAN / tailnet; no router port forwarding, nothing on the internet. Windows
+  asks once to allow NetSim Lab through the firewall: allow Private networks only.
+  Stop sharing in the Collaborate window or the Live tab (closing the app stops it too).
+
 AI HELPER
   The 🤖 AI Helper uses Ollama on this computer (http://127.0.0.1:11434) if it's
   running. Any installed model can be picked. Without Ollama, everything else works.
@@ -74,3 +106,16 @@ AI HELPER
 LIMITS
   Everything is simulated in software. No real packets are sent and no real
   devices are touched. Performance numbers are estimates.
+  Live sessions: up to 8 people; when two people edit the same device at the
+  same moment the later edit wins (different devices merge fine). Friends must
+  reach your computer directly (same LAN or tailnet); there is no internet relay.
+  The session lives while the host's app is open; each person keeps a copy.
+
+NEW IN 8.2.0 - FLOWSCOPE EVENTS
+  NetSim Lab now writes metadata-only activity events for FlowScope (same pattern as Bulwark):
+    Linux    ~/.local/share/netsim-lab/data/flowscope-events.jsonl
+    Windows  %APPDATA%\NetSim Lab\flowscope-events.jsonl
+  Live sessions started / stopped (port, local or network), people joining (name and address), wrong join codes and
+  addresses blocked after 8 wrong codes, networks sent (device and link counts), saves (at most one per 5 minutes) and
+  local-AI requests (model only). Never join codes, network files or prompt text. FlowScope Desktop 1.11+ shows them in
+  SIEM (sourcetype=netsim); FlowScope Network Analyzer 1.5+ under App Events. Off: set FLOWSCOPE_EVENTS_OFF=1.

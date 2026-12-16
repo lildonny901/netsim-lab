@@ -18,7 +18,7 @@ say()  { printf '%s==>%s %s\n' "$c_ok" "$c_off" "$*"; }
 warn() { printf '%s[!]%s %s\n' "$c_warn" "$c_off" "$*"; }
 die()  { printf '%s[x]%s %s\n' "$c_err" "$c_off" "$*"; exit 1; }
 
-not_root() { [ "$(id -u)" != "0" ] || die "Run this as your normal user (for example zen5), not root or sudo. It installs into your home folder."; }
+not_root() { [ "$(id -u)" != "0" ] || die "Run this as your normal user (for example youruser), not root or sudo. It installs into your home folder."; }
 src_ok() { [ -d "$SRC/netsim_desktop" ] && [ -f "$SRC/web/index.html" ] && [ -f "$SRC/VERSION" ] || die "Run this from the unzipped NetSim-Desktop folder (netsim_desktop/ and web/ must be next to it)."; }
 installed_version() { cat "$PROG/VERSION" 2>/dev/null || echo ""; }
 package_version() { cat "$SRC/VERSION"; }

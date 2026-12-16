@@ -4,7 +4,13 @@
 
 ![Mini desktops: a Windows PC and an Ubuntu PC side by side](screenshots/10-mini-desktops-windows-and-linux.png)
 
-## What's new in 8.1.1
+## What's new in 8.2.0
+
+- **Collaborate live.** Work on one network together with a friend. The host starts sharing and gets a join code; the friend joins from NetSim Lab or from Chrome, Edge or Firefox. Adding, moving, cabling and changing devices shows up for everyone in about a quarter second, and a Live tab shows who is connected and what they changed. Sharing is off until the host starts it, needs the join code (8 wrong codes = 1 minute lockout), stays on your LAN or tailnet and never opens router ports.
+- **Send a network.** Put your network in everyone's Live tab, or add it next to the shared one so the two can be cabled together.
+- **FlowScope events.** NetSim Lab writes metadata-only activity events (sessions started and stopped, joins, wrong join codes, blocked addresses, saves) to flowscope-events.jsonl. FlowScope Desktop 1.11+ shows them in its SIEM and FlowScope Network Analyzer 1.5+ under App Events. Join codes, network files and prompts are never written. Off: FLOWSCOPE_EVENTS_OFF=1.
+
+## Earlier in 8.1.x
 
 - **Desktop app.** NetSim Lab opens in its own native window with a File / Tools / Simulation / View menu, full screen, keyboard shortcuts, a Start-menu or app-menu launcher, and saved networks that survive updates.
 - **Net Tools workbench.** Packet path tracer, route lookup (longest prefix match), ACL tester, ARP and MAC aging, DHCP DORA walkthrough, VLSM planner and NAT table, all working on the network you built.

@@ -1,4 +1,4 @@
-NetSim Lab — UPDATE PACKAGE (version 8.1.1)
+NetSim Lab — UPDATE PACKAGE (version 8.2.0)
 =============================================
 
 This zip is both an installer and an update package. If NetSim Lab is already
@@ -38,10 +38,79 @@ Files in the update package
   Update-NetSim.bat        Windows updater (double-click)
   Update-NetSim.ps1        Windows updater (PowerShell)
   lib/                     shared helper code for the installers and updaters
-  VERSION                  the version this package installs (8.1.1)
+  VERSION                  the version this package installs (8.2.0)
   UPDATE.txt               this file
 
-What's new in 8.1.1
+What's new in 8.2.0
+  - FlowScope events (8.2.0): NetSim Lab writes metadata-only activity events to
+    flowscope-events.jsonl in its data folder (Linux ~/.local/share/netsim-lab/data/,
+    Windows %APPDATA%\NetSim Lab\): live sessions started and stopped, people joining
+    (name and address), wrong join codes, addresses blocked after 8 wrong codes,
+    networks sent (counts only), saves and local-AI requests (model only). Never join
+    codes, network files or prompts. FlowScope Desktop 1.11+ shows them in SIEM
+    (sourcetype=netsim), FlowScope Network Analyzer 1.5+ under App Events.
+    Off: FLOWSCOPE_EVENTS_OFF=1.
+  - Collaborate: work on one network together with a friend, live.
+    * Toolbar: 👥 Collaborate (also File → Collaborate, Ctrl+Shift+L).
+    * Host: Collaborate → Host → Start sharing. You get a join code
+      (like K7PQ-4XMA) and the addresses a friend can use. Pick
+      "My network and Tailscale" for another computer, or "Only this computer"
+      to try it with a second window.
+    * Friend: Collaborate → Join, paste the address and code. No NetSim Lab on
+      their computer? They open the address in Chrome, Edge or Firefox and type
+      the code.
+    * Live updates: adding, moving (even mid-drag), cabling, deleting and changing
+      settings show up for everyone in about a quarter second, no reload. The
+      changed device glows and shows the person's name. A green LIVE badge in the
+      toolbar shows who is connected and the last change.
+    * 👥 Live tab: people in the session, what each one is working on, an
+      activity feed, and networks people sent.
+    * Send a network: "Send my network" puts your network in everyone's Live tab;
+      "Add next to ours" places it to the right of the shared network (new
+      device IDs and MACs, names kept unless taken) so you can cable the two
+      together. Joining with "Add my network to theirs" does the same in one step.
+      Offline, "Add a friend's network file" does it with an exported .json.
+    * Sharing is off until the host starts it, needs the join code for every
+      request (8 wrong codes = 1 minute lockout), stays on your LAN or tailnet,
+      and never opens router ports or uses the internet.
+
+Earlier in 8.1.3
+  - Linux commands now behave like real Linux in every Linux mini desktop and
+    device shell (Ubuntu, Kali, Debian, Fedora):
+    * ip: ip a / addr show (-4 -6 -br -o -s, show dev X, inet6 link-local lines),
+      addr add / del / flush / replace (a second address on the same subnet is
+      "secondary"), ip link set up / down / mtu / address, ip route show / get /
+      add / del / replace for any route (not just default) with the real errors
+      ("File exists", "No such process", "Nexthop has invalid gateway",
+      "Operation not permitted" without sudo), ip neigh show / add / del / flush.
+    * ping: real iputils output and flags (-c -i -W -s -t -q -D -I -4 -6 -h),
+      "Destination Host Unreachable ... pipe N", "Time to live exceeded",
+      "Network is unreachable", "Name or service not known", localhost and your
+      own hostname, 64 byte replies with TTL 64 from Linux hosts.
+    * traceroute and tracepath in their real formats (-n -m -q, _gateway first hop).
+    * ss (-tulnpas, -s), netstat (-tuln -rn -i -s), route (list / add / del),
+      arp (-a -n -s -d), ifconfig (real net-tools layout, sets IP / netmask /
+      up / down / mtu), hostname (-I -i -f -s), uname (all flags), sudo (-u -l -V),
+      nmcli (device, connection, tab / -t / -f output, modify + up), resolvectl,
+      dig / nslookup / host, nc -z.
+    * Distro differences: the NIC name (enp0s31f6 ...), apt vs dnf, netplan only
+      on Ubuntu, ifconfig / netstat / route / arp only where net-tools is
+      installed (Kali), resolvectl only where systemd-resolved is (Ubuntu,
+      Fedora), and the "command not found" wording of each shell.
+    * Changes are real: the address, gateway, routes, DNS, link state and
+      hostname you set change the simulated machine, and pings succeed or fail
+      for the real reason (wrong gateway = ARP failure, link down, no route).
+
+Earlier in 8.1.2
+  - Smaller device icons: the map and the Devices palette now start at 70% of the
+    old icon size, so more of your network fits and labels stay easy to read.
+  - Icon size control: "Icon size" bar at the bottom-left of the map (S / M / L / XL
+    buttons, a slider from 40% to 150%, and a reset button) and the same control in
+    the Devices palette. Also View -> Device icon size, and Ctrl+Shift+- / Ctrl+Shift+=.
+    Your choice is remembered, and cables, ports, labels, zoom and saved networks
+    are not affected.
+
+Earlier in 8.1.1
   - Full screen for mini desktops: each mini desktop title bar has a
     "⛶ Full screen" button, next to (and separate from) the maximize button.
     It fills the whole screen with that one mini desktop. Esc, or the same
